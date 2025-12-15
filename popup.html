@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+<style>
+    body { width: 350px; padding: 0; margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #fff; }
+    
+    .header { padding: 15px; background: #f8f9fa; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 100; }
+    h3 { margin: 0 0 10px 0; font-size: 16px; color: #333; }
+    
+    .search-box { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; outline: none; }
+    
+    #question-list { list-style: none; padding: 0; margin: 0; padding-bottom: 20px;}
+    .list-item { border-bottom: 1px solid #eee; padding: 10px 15px; }
+
+    /* 布局容器 */
+    .item-container { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: flex-start; /* 顶部对齐 */
+    }
+    
+    /* 文本区域 */
+    .item-text {
+      font-size: 15px; 
+      font-weight: bolder;
+      color: #333; 
+      cursor: pointer;
+      width: 290px; 
+      line-height: 1.6;
+      word-break: break-all;
+      /* 默认状态下我们不限制，由 JS 控制内容 */
+      white-space: pre-wrap; 
+    }
+    .item-text:hover { color: #4285f4; }
+    
+    /* 当处于“简写模式”时，我们强制单行 (辅助 JS) */
+    .item-text.summary-mode {
+        font-weight: normal;
+        white-space: nowrap; 
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #666; /* 简写模式颜色浅一点，区分一下 */
+    }
+
+    /* 按钮区域 */
+    .expand-btn {
+      background: none; 
+      border: none; 
+      color: #999; 
+      cursor: pointer; 
+      font-size: 12px; 
+      padding: 5px; 
+      margin-left: 5px;
+      min-width: 24px; /* 保证按钮好点 */
+    }
+    .expand-btn:hover { color: #333; background: #f0f0f0; border-radius: 4px; }
+
+    .status { padding: 20px; text-align: center; color: #888; }
+</style>
+</head>
+<body>
+<div class="header">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>对话导航</h3>
+        
+        <div style="display:flex; gap: 10px;">
+            <button id="toggle-all-btn" style="cursor:pointer; background:none; border:none; font-size:16px;" title="全部收起">➖</button>
+            
+            <button id="refresh-btn" style="cursor:pointer; background:none; border:none; font-size:16px;" title="刷新列表">🔄</button>
+        </div>
+    </div>
+    <input type="text" id="search-input" class="search-box" placeholder="搜索关键词..." style="margin-top:10px;">
+  </div>
+  
+  <ul id="question-list"></ul>
+  <div id="status" class="status">加载中...</div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
