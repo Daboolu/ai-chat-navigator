@@ -2,6 +2,10 @@
 
 这是一个 Chrome 浏览器插件，专为重度 AI 用户设计。它可以为 **ChatGPT** 和 **Google Gemini** 的长对话页面自动生成**目录大纲**，帮助你快速跳转、搜索和回顾历史提问。
 
+
+![screenRecording](./assets/screenRecording.gif)
+
+
 ## ✨ 主要功能
 
 * **自动生成目录**：自动识别页面中的用户提问，生成悬浮侧边栏目录。
